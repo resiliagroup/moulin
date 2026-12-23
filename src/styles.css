@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-ink: #07141c;
+  --color-ice: #10242e;
+  --color-line: #1e3a46;
+  --color-foam: #e7f3ef;
+  --color-mist: #8aa3a8;
+  --color-melt: #2fbfae;
+  --color-melt-ink: #06221e;
+  --color-shaft: #e4b15a;
+  --color-shaft-ink: #2a1c08;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-foam);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="slider"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-melt);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes moulin-fall {
+  from {
+    transform: translate(-50%, -120%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+.stone-fall {
+  animation: moulin-fall 680ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.seal-dot {
+  animation: moulin-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes moulin-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-fall,
+  .seal-dot {
+    animation: none;
+  }
+}
