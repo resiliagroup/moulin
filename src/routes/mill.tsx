@@ -91,6 +91,11 @@ function MillLive() {
           UTC {mill.day}. Band sealed — the stone locks now, the window opens at the close.
         </p>
       </header>
+      <img
+        src="/moulin-hero.jpg"
+        alt="Looking down the moulin, a gold band in cyan ice"
+        className="mt-6 h-44 w-full rounded-3xl object-cover sm:h-60"
+      />
       <div className="mt-8 grid items-start gap-10 lg:grid-cols-[auto_1fr]">
       <section className="flex justify-center lg:block">
         <div>

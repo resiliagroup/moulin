@@ -104,6 +104,14 @@ function Home() {
           </div>
         </section>
 
+        <section className="mt-8 overflow-hidden rounded-3xl border border-line">
+          <img
+            src="/x-banner.jpg"
+            alt="A glacier split by a shaft of gold light, cyan meltwater bursting into the night"
+            className="h-56 w-full object-cover sm:h-80"
+          />
+        </section>
+
         <section className="mt-8 grid gap-4 md:grid-cols-3">
           {CARDS.map((card) => (
             <article key={card.index} className="overflow-hidden rounded-3xl border border-line bg-ice">
