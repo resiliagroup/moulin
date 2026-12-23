@@ -95,9 +95,10 @@ export function projectRoot() {
  * launched through a symlinked path (`/tmp` on macOS) a silent no-op.
  */
 export function isMainModule(moduleUrl) {
-  if (!process.argv[1]) return false;
+  const entry = process.argv[1];
+  if (!entry) return false;
   try {
-    return realpathSync(process.argv[1]) === fileURLToPath(moduleUrl);
+    return realpathSync(entry) === fileURLToPath(moduleUrl);
   } catch {
     return false;
   }
