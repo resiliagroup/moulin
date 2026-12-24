@@ -1,10 +1,20 @@
-import { Link } from "@tanstack/react-router";
-import { X_URL } from "@/lib/moulin";
+import { Link, useRouterState } from "@tanstack/react-router";
+
+const LINKS = [
+  { href: "/#ladder", label: "Ladder" },
+  { href: "/#sheet", label: "Sheet" },
+  { href: "/#window", label: "Window" },
+  { href: "/#pair", label: "Pair" },
+  { href: "/#rooms", label: "Rooms" },
+];
 
 export function SiteNav() {
+  const path = useRouterState({ select: (state) => state.location.pathname });
+  const onMill = path === "/mill";
+
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-3">
+    <header className="sticky top-0 z-30 border-b border-line bg-ink/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
         <Link to="/" className="flex min-h-11 items-center gap-3">
           <span className="relative block h-8 w-3 shrink-0" aria-hidden>
             <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line" />
@@ -12,29 +22,36 @@ export function SiteNav() {
           </span>
           <span className="font-display text-xl leading-none text-foam">Moulin</span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
-          <Link
-            to="/mill"
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-mist hover:text-foam"
-          >
-            The Mill
-          </Link>
+        <nav className="hidden items-center gap-5 text-sm text-mist md:flex">
+          {LINKS.map((item) => (
+            <a key={item.href} href={item.href} className="hover:text-foam">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        {onMill ? (
           <Link
             to="/"
-            hash="rules"
-            className="inline-flex min-h-11 items-center rounded-full px-3 text-mist hover:text-foam"
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-foam"
           >
-            Rules
+            The sheet
           </Link>
-          <a
-            href={X_URL}
+        ) : (
+          <Link
+            to="/mill"
             className="inline-flex min-h-11 items-center rounded-full bg-melt px-4 font-medium text-melt-ink"
           >
-            <span className="sm:hidden">X</span>
-            <span className="hidden sm:inline">@MoulinXYZ</span>
-          </a>
-        </nav>
+            Enter the mill
+          </Link>
+        )}
       </div>
+      <nav className="flex gap-4 overflow-x-auto px-5 pb-3 text-sm text-mist md:hidden">
+        {LINKS.map((item) => (
+          <a key={item.href} href={item.href} className="shrink-0 hover:text-foam">
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </header>
   );
 }
