@@ -30,7 +30,7 @@ function Home() {
     <Report>
       <section className="mx-auto grid max-w-6xl gap-4 px-5 py-6 lg:grid-cols-[300px_1fr]">
         <aside className="ice-plaque overflow-hidden rounded-3xl">
-          <img src="/moulin-hero.jpg" alt="" className="h-40 w-full object-cover" />
+          <img src="/logo.jpg" alt="" className="h-40 w-full object-cover" />
           <div className="p-5">
             <p className="text-xs tracking-widest text-neon uppercase">Your board</p>
             <h1 className="mt-2 font-display text-4xl leading-none text-foam">Your bag</h1>

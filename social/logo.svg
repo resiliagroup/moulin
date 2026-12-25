@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Moulin">
   <rect width="512" height="512" rx="112" fill="#07141c"/>
-  <circle cx="256" cy="268" r="168" fill="#d7d2cb"/>
-  <circle cx="256" cy="268" r="148" fill="none" stroke="#ccff00" stroke-width="18"/>
-  <rect x="214" y="226" width="84" height="84" rx="10" fill="#07141c"/>
-  <circle cx="214" cy="232" r="12" fill="#1a1a1a"/>
-  <circle cx="298" cy="232" r="12" fill="#1a1a1a"/>
-  <circle cx="256" cy="78" r="22" fill="#c8c2ba" stroke="#ccff00" stroke-width="6"/>
+  <circle cx="256" cy="256" r="176" fill="#cfc8be"/>
+  <circle cx="256" cy="256" r="164" fill="none" stroke="#ccff00" stroke-width="26"/>
+  <path d="M256 168 L312 256 L256 344 L200 256 Z" fill="#07141c"/>
+  <circle cx="196" cy="230" r="22" fill="#1c2428"/>
+  <circle cx="316" cy="230" r="22" fill="#1c2428"/>
 </svg>

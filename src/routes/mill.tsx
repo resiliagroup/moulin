@@ -37,7 +37,7 @@ function MillPage() {
   return (
     <div className="relative min-h-screen text-foam">
       <img
-        src="/moulin-hero.jpg"
+        src="/still-mill.jpg"
         alt=""
         className="stage-photo"
       />

@@ -28,7 +28,7 @@ function DayBookPage() {
   const pushed = Math.floor(print) % (MOD - WINDOW);
 
   return (
-    <Report plate={{ src: "/still-band.jpg", alt: "" }}>
+    <Report plate={{ src: "/still-how.jpg", alt: "" }}>
       <Sheet
         exhibit="How"
         kicker="Three moves"
