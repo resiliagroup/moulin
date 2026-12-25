@@ -6,6 +6,7 @@ const LINKS = [
   { to: "/window", label: "Window" },
   { to: "/quote", label: "Quote" },
   { to: "/pair", label: "Pair" },
+  { to: "/day-book", label: "Day Book" },
 ] as const;
 
 export function SiteNav() {

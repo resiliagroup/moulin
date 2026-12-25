@@ -30,7 +30,7 @@ function WindowPage() {
         exhibit="Exhibit 02"
         kicker={`UTC ${day}`}
         title="One band. Then it is shut."
-        lede="Each day cuts a window 1,024 numbers wide inside 0 to 8,191. You lock a stone before the close. The band is not a price target, and it is not a dice roll from the sequencer."
+        lede="Each day cuts a window 1,024 numbers wide inside 0 to 8,191. The cut is a hash of the UTC date, not a die. On this chain the randomness opcode returns 1, so it cannot be the cut."
       >
         <div className="paper-inset p-5 sm:p-8">
           <div className="flex items-end justify-between gap-4">
@@ -96,7 +96,13 @@ function WindowPage() {
                 : `${cast.toLocaleString("en-US")} is outside. The stone stays locked.`}
             </p>
           ) : (
-            <p className="mt-4 text-sm text-paper-mute">Nothing is locked yet.</p>
+            <p className="mt-4 text-sm text-paper-mute">
+              Nothing is locked yet. The reason the band is a date, not a die, is on the{" "}
+              <Link to="/day-book" className="underline decoration-shaft underline-offset-4">
+                Day Book
+              </Link>
+              .
+            </p>
           )}
         </div>
         <ol className="mt-8 grid gap-4 sm:grid-cols-3">

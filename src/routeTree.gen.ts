@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DayBookRouteImport } from './routes/day-book'
 import { Route as MillRouteImport } from './routes/mill'
 import { Route as PairRouteImport } from './routes/pair'
 import { Route as QuoteRouteImport } from './routes/quote'
@@ -19,6 +20,11 @@ import { Route as WindowRouteImport } from './routes/window'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DayBookRoute = DayBookRouteImport.update({
+  id: '/day-book',
+  path: '/day-book',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MillRoute = MillRouteImport.update({
@@ -49,6 +55,7 @@ const WindowRoute = WindowRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/day-book': typeof DayBookRoute
   '/mill': typeof MillRoute
   '/pair': typeof PairRoute
   '/quote': typeof QuoteRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/day-book': typeof DayBookRoute
   '/mill': typeof MillRoute
   '/pair': typeof PairRoute
   '/quote': typeof QuoteRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/day-book': typeof DayBookRoute
   '/mill': typeof MillRoute
   '/pair': typeof PairRoute
   '/quote': typeof QuoteRoute
@@ -74,14 +83,24 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
+  fullPaths:
+    '/' | '/day-book' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
-  id: '__root__' | '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
+  to: '/' | '/day-book' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
+  id:
+    | '__root__'
+    | '/'
+    | '/day-book'
+    | '/mill'
+    | '/pair'
+    | '/quote'
+    | '/sheet'
+    | '/window'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DayBookRoute: typeof DayBookRoute
   MillRoute: typeof MillRoute
   PairRoute: typeof PairRoute
   QuoteRoute: typeof QuoteRoute
@@ -96,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/day-book': {
+      id: '/day-book'
+      path: '/day-book'
+      fullPath: '/day-book'
+      preLoaderRoute: typeof DayBookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mill': {
@@ -138,6 +164,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DayBookRoute: DayBookRoute,
   MillRoute: MillRoute,
   PairRoute: PairRoute,
   QuoteRoute: QuoteRoute,
