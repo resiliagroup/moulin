@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Report, Sheet } from "@/components/moulin/report";
-import { MOD, WINDOW, todayKey, windowFor } from "@/lib/moulin";
+import { DAY, MOD, WINDOW, explorerAddress, shortAddr, todayKey, windowFor } from "@/lib/moulin";
 
 export const Route = createFileRoute("/window")({
   component: WindowPage,
@@ -30,7 +30,7 @@ function WindowPage() {
         exhibit="Exhibit 02"
         kicker={`UTC ${day}`}
         title="One band. Then it is shut."
-        lede="Each day cuts a window 1,024 numbers wide inside 0 to 8,191. The cut is a hash of the UTC date, not a die. On this chain the randomness opcode returns 1, so it cannot be the cut."
+        lede="Each day cuts a window 1,024 numbers wide inside 0 to 8,191. The cut is a hash of the UTC date, not a die. The same function is on chain at the day contract. On this chain the randomness opcode returns 1, so it cannot be the cut."
       >
         <div className="paper-inset p-5 sm:p-8">
           <div className="flex items-end justify-between gap-4">

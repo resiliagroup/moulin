@@ -1,4 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
+import { X_URL } from "@/lib/moulin";
 import { useWallet, walletLabel } from "@/lib/wallet";
 
 const LINKS = [
@@ -36,6 +37,14 @@ export function SiteNav() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
+          <a
+            href={X_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-sm text-foam"
+          >
+            X
+          </a>
           <button
             type="button"
             onClick={wallet.address && !wallet.onChain ? wallet.switchChain : wallet.connect}

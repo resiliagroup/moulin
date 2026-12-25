@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Report, Sheet } from "@/components/moulin/report";
-import { MOD, WINDOW, todayKey, windowFor } from "@/lib/moulin";
+import { DAY, MOD, WINDOW, explorerAddress, shortAddr, todayKey, windowFor } from "@/lib/moulin";
 
 export const Route = createFileRoute("/day-book")({
   component: DayBookPage,
@@ -68,7 +68,11 @@ function DayBookPage() {
             </p>
             <p className="mt-2 text-sm text-paper-mute">
               UTC {day}. Hash of the date, modulo {MOD - WINDOW}, width {WINDOW.toLocaleString("en-US")}.
-              Moving a price does not move it.
+              Moving a price does not move it. The same numbers are in{" "}
+              <a href={explorerAddress(DAY)} className="text-paper-ink underline underline-offset-4">
+                {shortAddr(DAY)}
+              </a>
+              .
             </p>
           </div>
         </div>

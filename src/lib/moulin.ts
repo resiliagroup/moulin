@@ -10,6 +10,8 @@ export const SITE = "https://appmoulin.xyz";
 
 export const X_URL = "https://x.com/MoulinXYZ";
 export const LONG_APP = "https://app.long.xyz";
+export const DAY = "0xd0Ce368272FAF44475A251a99d53D34CcaA35BA0";
+export const EXPLORER = "https://robin.etherscan.io";
 export const SUPPLY = "1.000.000.000";
 export const MOD = 8192;
 export const WINDOW = 1024;
@@ -206,4 +208,8 @@ export function formatTane(n: number): string {
 export function shortAddr(addr: string): string {
   if (addr.length < 12) return addr;
   return `${addr.slice(0, 6)}…${addr.slice(-4)}`;
+}
+
+export function explorerAddress(addr: string): string {
+  return `${EXPLORER}/address/${addr}#code`;
 }
