@@ -3,7 +3,11 @@ export const CHAIN_ID_HEX = "0x1237";
 export const ANT = "0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373";
 export const VOID_COIN = "0x376eaf5c7b7f32ad649a3f4881b902c0812a1e18";
 export const LONG_FACTORY = "0x1eef016f22a943abc7dd11422edee9d235942104";
+export const SPY = "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C";
+export const QQQ = "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68";
+export const SPY_ISIN = "US78462F1030";
 export const SITE = "https://appmoulin.xyz";
+
 export const X_URL = "https://x.com/MoulinXYZ";
 export const LONG_APP = "https://app.long.xyz";
 export const SUPPLY = "1.000.000.000";

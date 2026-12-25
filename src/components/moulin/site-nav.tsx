@@ -1,12 +1,12 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 
 const LINKS = [
-  { href: "/#ladder", label: "Ladder" },
-  { href: "/#sheet", label: "Sheet" },
-  { href: "/#window", label: "Window" },
-  { href: "/#pair", label: "Pair" },
-  { href: "/#rooms", label: "Rooms" },
-];
+  { to: "/", label: "Brief" },
+  { to: "/sheet", label: "Sheet" },
+  { to: "/window", label: "Window" },
+  { to: "/quote", label: "Quote" },
+  { to: "/pair", label: "Pair" },
+] as const;
 
 export function SiteNav() {
   const path = useRouterState({ select: (state) => state.location.pathname });
@@ -24,32 +24,33 @@ export function SiteNav() {
         </Link>
         <nav className="hidden items-center gap-5 text-sm text-mist md:flex">
           {LINKS.map((item) => (
-            <a key={item.href} href={item.href} className="hover:text-foam">
+            <Link
+              key={item.to}
+              to={item.to}
+              className={path === item.to ? "text-foam" : "hover:text-foam"}
+            >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         {onMill ? (
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-foam"
-          >
-            The sheet
+          <Link to="/" className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-foam">
+            The brief
           </Link>
         ) : (
           <Link
             to="/mill"
             className="inline-flex min-h-11 items-center rounded-full bg-melt px-4 font-medium text-melt-ink"
           >
-            Enter the mill
+            The mill
           </Link>
         )}
       </div>
       <nav className="flex gap-4 overflow-x-auto px-5 pb-3 text-sm text-mist md:hidden">
         {LINKS.map((item) => (
-          <a key={item.href} href={item.href} className="shrink-0 hover:text-foam">
+          <Link key={item.to} to={item.to} className="shrink-0 hover:text-foam">
             {item.label}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>

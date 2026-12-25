@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MillRouteImport } from './routes/mill'
+import { Route as PairRouteImport } from './routes/pair'
+import { Route as QuoteRouteImport } from './routes/quote'
+import { Route as SheetRouteImport } from './routes/sheet'
+import { Route as WindowRouteImport } from './routes/window'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +26,67 @@ const MillRoute = MillRouteImport.update({
   path: '/mill',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PairRoute = PairRouteImport.update({
+  id: '/pair',
+  path: '/pair',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuoteRoute = QuoteRouteImport.update({
+  id: '/quote',
+  path: '/quote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SheetRoute = SheetRouteImport.update({
+  id: '/sheet',
+  path: '/sheet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WindowRoute = WindowRouteImport.update({
+  id: '/window',
+  path: '/window',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/mill': typeof MillRoute
+  '/pair': typeof PairRoute
+  '/quote': typeof QuoteRoute
+  '/sheet': typeof SheetRoute
+  '/window': typeof WindowRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/mill': typeof MillRoute
+  '/pair': typeof PairRoute
+  '/quote': typeof QuoteRoute
+  '/sheet': typeof SheetRoute
+  '/window': typeof WindowRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/mill': typeof MillRoute
+  '/pair': typeof PairRoute
+  '/quote': typeof QuoteRoute
+  '/sheet': typeof SheetRoute
+  '/window': typeof WindowRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/mill'
+  fullPaths: '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/mill'
-  id: '__root__' | '/' | '/mill'
+  to: '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
+  id: '__root__' | '/' | '/mill' | '/pair' | '/quote' | '/sheet' | '/window'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MillRoute: typeof MillRoute
+  PairRoute: typeof PairRoute
+  QuoteRoute: typeof QuoteRoute
+  SheetRoute: typeof SheetRoute
+  WindowRoute: typeof WindowRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +105,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MillRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pair': {
+      id: '/pair'
+      path: '/pair'
+      fullPath: '/pair'
+      preLoaderRoute: typeof PairRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quote': {
+      id: '/quote'
+      path: '/quote'
+      fullPath: '/quote'
+      preLoaderRoute: typeof QuoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sheet': {
+      id: '/sheet'
+      path: '/sheet'
+      fullPath: '/sheet'
+      preLoaderRoute: typeof SheetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/window': {
+      id: '/window'
+      path: '/window'
+      fullPath: '/window'
+      preLoaderRoute: typeof WindowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MillRoute: MillRoute,
+  PairRoute: PairRoute,
+  QuoteRoute: QuoteRoute,
+  SheetRoute: SheetRoute,
+  WindowRoute: WindowRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

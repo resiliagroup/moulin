@@ -5,12 +5,12 @@ import { SiteNav } from "@/components/moulin/site-nav";
 import { readTokenBalance } from "@/lib/chain-balance";
 import { hydrateMill, useMill } from "@/lib/mill-store";
 import {
-  ANT,
   MOD,
   attemptsFor,
   formatTane,
   scoreOf,
   shortAddr,
+  SPY,
 } from "@/lib/moulin";
 
 export const Route = createFileRoute("/mill")({
@@ -113,7 +113,7 @@ function MillLive() {
   return (
     <main className="mx-auto max-w-6xl px-5 py-6 pb-20">
       <header className="ice-plaque rounded-3xl p-5 sm:p-6">
-        <p className="text-sm text-shaft">Practice mill · pair {shortAddr(ANT)}</p>
+        <p className="text-sm text-shaft">Practice · quoted in SPY · {shortAddr(SPY)}</p>
         <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-5xl text-foam">The Mill</h1>

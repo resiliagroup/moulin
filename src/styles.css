@@ -12,6 +12,11 @@
   --color-melt-ink: #06221e;
   --color-shaft: #e4b15a;
   --color-shaft-ink: #2a1c08;
+  --color-paper: #f4efe4;
+  --color-paper-ink: #1c1915;
+  --color-paper-mute: #6e675e;
+  --color-bid: #1f8a62;
+  --color-ask: #c44b32;
 }
 
 @layer base {
@@ -115,3 +120,47 @@
     animation: none;
   }
 }
+
+.ink-grid {
+  background-color: var(--color-ink);
+  background-image:
+    linear-gradient(to right, rgba(231, 243, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(231, 243, 239, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.cover-plate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  outline: 1px solid rgba(231, 243, 239, 0.1);
+  outline-offset: -1px;
+}
+
+.ink-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 20, 28, 0.15), rgba(7, 20, 28, 0.2) 40%, rgba(7, 20, 28, 0.92));
+  pointer-events: none;
+}
+
+.paper-sheet {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 7rem),
+    var(--color-paper);
+  color: var(--color-paper-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 28px 60px rgba(0, 0, 0, 0.35);
+}
+
+.paper-inset {
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(28, 25, 21, 0.08);
+}
+

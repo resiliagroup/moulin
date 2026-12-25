@@ -16,16 +16,9 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Moulin is a daily window game for a MOULIN/ANT pair launched on Long, on Robinhood Chain. Holding earns attempts. No price promise.",
+          "Moulin is a daily window practiced against a MOULIN/SPY quote on Robinhood Chain. The sheet scores the day. It does not steer the dollar.",
       },
       { name: "theme-color", content: "#07141c" },
-      { property: "og:title", content: "Moulin" },
-      { property: "og:description", content: "The shaft in the ice. A daily window on Robinhood Chain." },
-      { property: "og:image", content: "https://www.appmoulin.xyz/og.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Moulin" },
-      { name: "twitter:description", content: "The shaft in the ice. Hold the sheet. Lock a number." },
-      { name: "twitter:image", content: "https://www.appmoulin.xyz/og.jpg" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
