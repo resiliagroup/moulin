@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChapterIndex, Finding, Report, Sheet } from "@/components/moulin/report";
 import { TapeBoard } from "@/components/moulin/tape-board";
+import { CloseClock } from "@/components/moulin/close-clock";
 import { CHAIN_ID, SPY, SPY_ISIN, shortAddr } from "@/lib/moulin";
 
 export const Route = createFileRoute("/")({
   component: Home,
   head: () => ({
-    meta: [{ title: "Moulin · The day is the unit" }],
+    meta: [{ title: "Moulin · Pick a number before the day ends" }],
   }),
 });
 
@@ -17,26 +18,26 @@ function Home() {
         <img src="/moulin-hero.jpg" alt="" className="cover-plate" />
         <div className="ink-veil" />
         <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-5 pt-16 pb-28">
-          <p className="text-xs tracking-widest text-neon uppercase">Exhibit 00 · Robinhood Chain {CHAIN_ID}</p>
+          <p className="text-xs tracking-widest text-neon uppercase">Robinhood Chain {CHAIN_ID} · one number a day</p>
           <h1 className="mt-4 max-w-4xl font-display text-6xl leading-none text-foam sm:text-8xl">
-            The day is the unit.
+            Pick a number before the day ends.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foam">
-            Moulin is practiced against a MOULIN/SPY quote. The window scores a sheet. It does not
-            steer the dollar, and it does not keep a vault.
+            Hit the band and the streak holds. Sell, and today’s low stays. A buy does not lift it.
           </p>
+          <CloseClock />
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/mill"
               className="inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
             >
-              Practice the day
+              Play the day
             </Link>
             <Link
-              to="/quote"
+              to="/day-book"
               className="inline-flex min-h-11 items-center rounded-full border border-foam/30 px-5 text-foam"
             >
-              Why SPY
+              Three moves
             </Link>
           </div>
         </div>
@@ -44,8 +45,8 @@ function Home() {
       <Sheet
         exhibit="The brief"
         kicker="MOULIN / SPY"
-        title="A quote, not a mascot."
-        lede="Long prices a new token in a stock token. That stock becomes the unit of the chart. We chose the day itself: the SPY token, not a chip, not a lab, not a treasury."
+        title="Buy. Sell. Come back tomorrow."
+        lede="You trade MOULIN against SPY. The game is one number, once a day. No vault. No dice. No fee that buys the token back."
       >
         <TapeBoard depth="brief" />
         <p className="mt-6 text-sm text-paper-mute">

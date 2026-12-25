@@ -30,12 +30,27 @@ function DayBookPage() {
   return (
     <Report plate={{ src: "/still-band.jpg", alt: "" }}>
       <Sheet
-        exhibit="Exhibit 05"
-        kicker="Day Book · no wallet"
-        title="The die is dead."
-        lede="Robinhood Chain is an Arbitrum chain. On that stack the randomness opcode returns the constant 1. A stone rolled from it is the same stone every block. The band is a public function of the UTC date, and anyone can recompute it."
+        exhibit="How"
+        kicker="Three moves"
+        title="Buy. Sell. Lock."
+        lede="Buy does not raise today’s low. Sell prints it, and the streak breaks. Lock one number inside the band before the clock hits zero. That is the whole game."
       >
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="paper-inset p-5">
+            <p className="font-display text-3xl text-paper-ink">Buy</p>
+            <p className="mt-2 text-sm text-paper-mute">Your stack grows. The day’s low does not.</p>
+          </div>
+          <div className="paper-inset p-5">
+            <p className="font-display text-3xl text-paper-ink">Sell</p>
+            <p className="mt-2 text-sm text-paper-mute">The low prints. The streak is gone for today.</p>
+          </div>
+          <div className="paper-inset p-5">
+            <p className="font-display text-3xl text-paper-ink">Lock</p>
+            <p className="mt-2 text-sm text-paper-mute">One number. Inside the band, the streak holds.</p>
+          </div>
+        </div>
+        <p className="mt-10 text-xs tracking-widest text-paper-mute uppercase">Why it is not a dice roll</p>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
           <div className="paper-inset p-5">
             <p className="text-xs tracking-widest text-paper-mute uppercase">What the opcode returns</p>
             <p className="mt-4 font-display text-6xl text-paper-ink">1</p>
