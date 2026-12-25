@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SiteNav } from "@/components/moulin/site-nav";
-import { DAY, X_URL, explorerAddress, shortAddr } from "@/lib/moulin";
+import { DAY, MOULIN, X_URL, explorerAddress, shortAddr } from "@/lib/moulin";
 
 export function Report({
   children,
@@ -25,7 +25,11 @@ export function Report({
           Not affiliated with Robinhood, Long, Invesco, SPDR, S&P Dow Jones Indices, or Anthropic.
           The SPY token tracks a price. It is not the ETF share, and it never enters the mill. This
           site takes no deposit and pays no yield. A send or an allow opens your wallet. Nothing
-          moves unless you confirm there. The day band is{" "}
+          moves unless you confirm there. The token is{" "}
+          <a href={explorerAddress(MOULIN)} className="text-foam">
+            {shortAddr(MOULIN)}
+          </a>
+          . The day band is{" "}
           <a href={explorerAddress(DAY)} className="text-foam">
             {shortAddr(DAY)}
           </a>

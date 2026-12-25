@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ChapterIndex, Finding, Report, Sheet } from "@/components/moulin/report";
 import { TapeBoard } from "@/components/moulin/tape-board";
 import { CloseClock } from "@/components/moulin/close-clock";
-import { SPY, SPY_ISIN, shortAddr } from "@/lib/moulin";
+import { MOULIN, SPY, SPY_ISIN, explorerAddress, shortAddr } from "@/lib/moulin";
 import { hydrateMill, useMill } from "@/lib/mill-store";
 import { MoveCard } from "@/components/moulin/move-card";
 import { useWallet } from "@/lib/wallet";
@@ -21,6 +21,7 @@ function Home() {
   const balance = useMill((state) => state.balance);
   const streak = useMill((state) => state.streak);
   const sold = useMill((state) => state.soldToday);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!hydrated) void hydrateMill();
@@ -28,7 +29,34 @@ function Home() {
 
   return (
     <Report>
-      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-6 lg:grid-cols-[300px_1fr]">
+      <section className="mx-auto max-w-6xl px-5 pt-6">
+        <div className="ice-plaque rounded-3xl border border-neon p-5 shadow-[0_0_40px_rgba(204,255,0,0.18)] sm:p-7">
+          <p className="text-xs tracking-widest text-neon uppercase">Token</p>
+          <p className="mt-2 font-display text-5xl leading-none text-foam">MOULIN</p>
+          <p className="mt-4 break-all font-mono text-xl leading-snug text-foam sm:text-3xl">{MOULIN}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                void navigator.clipboard.writeText(MOULIN).then(() => {
+                  setCopied(true);
+                  window.setTimeout(() => setCopied(false), 1600);
+                });
+              }}
+              className="inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
+            >
+              {copied ? "Copied" : "Copy"}
+            </button>
+            <a
+              href={explorerAddress(MOULIN)}
+              className="inline-flex min-h-11 items-center rounded-full border border-neon/60 px-5 text-neon"
+            >
+              View
+            </a>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 pt-4 pb-6 lg:grid-cols-[300px_1fr]">
         <aside className="ice-plaque overflow-hidden rounded-3xl">
           <img src="/logo.jpg" alt="" className="h-40 w-full object-cover" />
           <div className="p-5">
