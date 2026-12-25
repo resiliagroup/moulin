@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Moulin">
+  <rect width="512" height="512" rx="112" fill="#07141c"/>
+  <circle cx="256" cy="268" r="168" fill="#d7d2cb"/>
+  <circle cx="256" cy="268" r="148" fill="none" stroke="#ccff00" stroke-width="18"/>
+  <rect x="214" y="226" width="84" height="84" rx="10" fill="#07141c"/>
+  <circle cx="214" cy="232" r="12" fill="#1a1a1a"/>
+  <circle cx="298" cy="232" r="12" fill="#1a1a1a"/>
+  <circle cx="256" cy="78" r="22" fill="#c8c2ba" stroke="#ccff00" stroke-width="6"/>
+</svg>
