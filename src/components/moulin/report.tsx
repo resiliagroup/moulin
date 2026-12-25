@@ -23,7 +23,8 @@ export function Report({
         <p>
           Not affiliated with Robinhood, Long, Invesco, SPDR, S&P Dow Jones Indices, or Anthropic.
           The SPY token tracks a price. It is not the ETF share, and it never enters the mill. This
-          site takes no deposit, pays no yield, and moves no wallet.
+          site takes no deposit and pays no yield. A send or an allow opens your wallet. Nothing
+          moves unless you confirm there.
         </p>
       </footer>
     </div>

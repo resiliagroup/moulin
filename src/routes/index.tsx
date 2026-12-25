@@ -5,6 +5,7 @@ import { TapeBoard } from "@/components/moulin/tape-board";
 import { CloseClock } from "@/components/moulin/close-clock";
 import { SPY, SPY_ISIN, shortAddr } from "@/lib/moulin";
 import { hydrateMill, useMill } from "@/lib/mill-store";
+import { MoveCard } from "@/components/moulin/move-card";
 import { useWallet } from "@/lib/wallet";
 
 export const Route = createFileRoute("/")({
@@ -34,11 +35,13 @@ function Home() {
             <p className="text-xs tracking-widest text-neon uppercase">Your board</p>
             <h1 className="mt-2 font-display text-4xl leading-none text-foam">Your bag</h1>
             <p className="mt-3 text-sm leading-relaxed text-mist">
-              Connect a wallet to see what it holds on Robinhood Chain. The game number lives in this browser until the token is open.
+              {wallet.address
+                ? "This wallet can send. You confirm every time. Practice Moulin stays in this browser."
+                : "Connect a wallet to see what it holds. Then you can send it, if you confirm."}
             </p>
             <button
               type="button"
-              onClick={wallet.address && !wallet.onChain ? wallet.switchChain : wallet.connect}
+              onClick={wallet.address && !wallet.onChain ? wallet.switchChain : wallet.address ? undefined : wallet.connect}
               className="mt-5 inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
             >
               {wallet.busy ? "Opening…" : wallet.address ? "Wallet connected" : "Connect wallet"}
@@ -80,6 +83,9 @@ function Home() {
           </div>
         </div>
       </section>
+      <div className="px-5">
+        <MoveCard />
+      </div>
       <Sheet
         exhibit="The brief"
         kicker="MOULIN / SPY"
