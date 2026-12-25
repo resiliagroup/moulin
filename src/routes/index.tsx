@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { ChapterIndex, Finding, Report, Sheet } from "@/components/moulin/report";
 import { TapeBoard } from "@/components/moulin/tape-board";
 import { CloseClock } from "@/components/moulin/close-clock";
-import { CHAIN_ID, SPY, SPY_ISIN, shortAddr } from "@/lib/moulin";
+import { SPY, SPY_ISIN, shortAddr } from "@/lib/moulin";
+import { hydrateMill, useMill } from "@/lib/mill-store";
+import { useWallet } from "@/lib/wallet";
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -12,33 +15,68 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const wallet = useWallet();
+  const hydrated = useMill((state) => state.hydrated);
+  const balance = useMill((state) => state.balance);
+  const streak = useMill((state) => state.streak);
+  const sold = useMill((state) => state.soldToday);
+
+  useEffect(() => {
+    if (!hydrated) void hydrateMill();
+  }, [hydrated]);
+
   return (
     <Report>
-      <section className="relative min-h-[88svh]">
-        <img src="/moulin-hero.jpg" alt="" className="cover-plate" />
-        <div className="ink-veil" />
-        <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-5 pt-16 pb-28">
-          <p className="text-xs tracking-widest text-neon uppercase">Robinhood Chain {CHAIN_ID} · one number a day</p>
-          <h1 className="mt-4 max-w-4xl font-display text-6xl leading-none text-foam sm:text-8xl">
-            Pick a number before the day ends.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foam">
-            Hit the band and the streak holds. Sell, and today’s low stays. A buy does not lift it.
-          </p>
-          <CloseClock />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              to="/mill"
-              className="inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-6 lg:grid-cols-[300px_1fr]">
+        <aside className="ice-plaque overflow-hidden rounded-3xl">
+          <img src="/moulin-hero.jpg" alt="" className="h-40 w-full object-cover" />
+          <div className="p-5">
+            <p className="text-xs tracking-widest text-neon uppercase">Your board</p>
+            <h1 className="mt-2 font-display text-4xl leading-none text-foam">Your bag</h1>
+            <p className="mt-3 text-sm leading-relaxed text-mist">
+              Connect a wallet to see what it holds on Robinhood Chain. The game number lives in this browser until the token is open.
+            </p>
+            <button
+              type="button"
+              onClick={wallet.address && !wallet.onChain ? wallet.switchChain : wallet.connect}
+              className="mt-5 inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
             >
-              Play the day
-            </Link>
-            <Link
-              to="/day-book"
-              className="inline-flex min-h-11 items-center rounded-full border border-foam/30 px-5 text-foam"
-            >
-              Three moves
-            </Link>
+              {wallet.busy ? "Opening…" : wallet.address ? "Wallet connected" : "Connect wallet"}
+            </button>
+            {wallet.note ? <p className="mt-3 text-sm text-ask">{wallet.note}</p> : null}
+            {wallet.address && !wallet.onChain ? (
+              <p className="mt-3 text-sm text-shaft">This wallet is on another chain.</p>
+            ) : null}
+          </div>
+        </aside>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Slot
+            k="Chain ETH"
+            v={wallet.address && wallet.onChain ? wallet.eth ?? "…" : "—"}
+            hint="Gas money. Not Moulin."
+          />
+          <Slot
+            k="SPY token"
+            v={wallet.address && wallet.onChain ? wallet.spy ?? "…" : "—"}
+            hint="The price unit. Not a share."
+          />
+          <Slot
+            k="Practice Moulin"
+            v={hydrated ? balance.toLocaleString("en-US") : "…"}
+            hint="This browser. Not a chain balance."
+          />
+          <div className="ice-plaque rounded-3xl p-5 sm:col-span-3">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="text-xs tracking-widest text-neon uppercase">Days in a row</p>
+                <p className="mt-2 font-display text-5xl text-foam">{sold ? "Broken" : hydrated ? streak : "…"}</p>
+                <p className="mt-2 text-sm text-mist">{sold ? "A sell ended today." : "A sell ends it. A buy does not."}</p>
+              </div>
+              <Link to="/mill" className="inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink">
+                Play the day
+              </Link>
+            </div>
+            <CloseClock />
           </div>
         </div>
       </section>
@@ -80,5 +118,15 @@ function Home() {
         </div>
       </Sheet>
     </Report>
+  );
+}
+
+function Slot({ k, v, hint }: { k: string; v: string; hint: string }) {
+  return (
+    <div className="ice-plaque rounded-3xl p-5">
+      <p className="text-xs tracking-widest text-mist uppercase">{k}</p>
+      <p className="mt-3 font-display text-4xl tabular-nums text-foam">{v}</p>
+      <p className="mt-2 text-sm text-mist">{hint}</p>
+    </div>
   );
 }
