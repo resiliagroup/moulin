@@ -17,7 +17,7 @@ function Home() {
         <img src="/moulin-hero.jpg" alt="" className="cover-plate" />
         <div className="ink-veil" />
         <div className="relative z-10 mx-auto flex min-h-[88svh] max-w-6xl flex-col justify-end px-5 pt-16 pb-28">
-          <p className="text-xs tracking-widest text-shaft uppercase">Exhibit 00 · Robinhood Chain {CHAIN_ID}</p>
+          <p className="text-xs tracking-widest text-neon uppercase">Exhibit 00 · Robinhood Chain {CHAIN_ID}</p>
           <h1 className="mt-4 max-w-4xl font-display text-6xl leading-none text-foam sm:text-8xl">
             The day is the unit.
           </h1>
@@ -28,7 +28,7 @@ function Home() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               to="/mill"
-              className="inline-flex min-h-11 items-center rounded-full bg-melt px-5 font-medium text-melt-ink"
+              className="inline-flex min-h-11 items-center rounded-full bg-neon px-5 font-medium text-neon-ink"
             >
               Practice the day
             </Link>

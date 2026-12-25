@@ -17,6 +17,8 @@
   --color-paper-mute: #6e675e;
   --color-bid: #1f8a62;
   --color-ask: #c44b32;
+  --color-neon: #ccff00;
+  --color-neon-ink: #110e08;
 }
 
 @layer base {
@@ -46,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-melt);
+    outline: 2px solid var(--color-neon);
     outline-offset: 3px;
   }
 }
@@ -106,10 +108,10 @@
 
 .ice-plaque {
   background: linear-gradient(180deg, rgba(16, 36, 46, 0.78), rgba(7, 20, 28, 0.7));
-  border: 1px solid rgba(231, 243, 239, 0.16);
+  border: 1px solid color-mix(in srgb, var(--color-neon) 42%, transparent);
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    inset 0 1px 0 color-mix(in srgb, var(--color-neon) 28%, transparent);
   backdrop-filter: blur(10px);
 }
 

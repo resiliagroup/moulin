@@ -43,7 +43,7 @@ function WindowPage() {
           </div>
           <div className="relative mt-6 h-24 rounded-3xl bg-ink">
             <div
-              className="absolute inset-y-3 rounded-2xl bg-melt"
+              className="absolute inset-y-3 rounded-2xl bg-melt outline outline-1 -outline-offset-1 outline-neon"
               style={{ left: `${(band.lo / MOD) * 100}%`, width: `${(WINDOW / MOD) * 100}%` }}
             />
             <div

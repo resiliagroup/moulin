@@ -146,8 +146,8 @@ export function TapeStrip() {
   return (
     <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
       <span className="text-mist">SPY tape</span>
-      <span className={`font-display text-3xl tabular-nums ${up ? "text-melt" : "text-ask"}`}>{usd(spy.price)}</span>
-      <span className={up ? "text-melt" : "text-ask"}>{signed(spy.change24)}</span>
+      <span className={`font-display text-3xl tabular-nums ${up ? "text-neon" : "text-ask"}`}>{usd(spy.price)}</span>
+      <span className={up ? "text-neon" : "text-ask"}>{signed(spy.change24)}</span>
       <span className="text-mist">Vol {compact(spy.volume24)}</span>
     </p>
   );
@@ -178,8 +178,8 @@ function MarkChart({ marks }: { marks: QuoteTape["marks"] }) {
         <Area
           type="monotone"
           dataKey="price"
-          stroke="var(--color-melt)"
-          fill="color-mix(in srgb, var(--color-melt) 28%, transparent)"
+          stroke="var(--color-neon)"
+          fill="color-mix(in srgb, var(--color-neon) 22%, transparent)"
           strokeWidth={2}
         />
       </AreaChart>

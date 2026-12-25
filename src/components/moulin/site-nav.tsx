@@ -18,7 +18,7 @@ export function SiteNav() {
         <Link to="/" className="flex min-h-11 items-center gap-3">
           <span className="relative block h-8 w-3 shrink-0" aria-hidden>
             <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line" />
-            <span className="absolute top-3 left-1/2 h-2 w-px -translate-x-1/2 bg-shaft" />
+            <span className="absolute top-3 left-1/2 h-2 w-px -translate-x-1/2 bg-neon" />
           </span>
           <span className="font-display text-xl leading-none text-foam">Moulin</span>
         </Link>
@@ -27,7 +27,7 @@ export function SiteNav() {
             <Link
               key={item.to}
               to={item.to}
-              className={path === item.to ? "text-foam" : "hover:text-foam"}
+              className={path === item.to ? "text-neon" : "hover:text-foam"}
             >
               {item.label}
             </Link>
@@ -40,7 +40,7 @@ export function SiteNav() {
         ) : (
           <Link
             to="/mill"
-            className="inline-flex min-h-11 items-center rounded-full bg-melt px-4 font-medium text-melt-ink"
+            className="inline-flex min-h-11 items-center rounded-full bg-neon px-4 font-medium text-neon-ink"
           >
             The mill
           </Link>
@@ -48,7 +48,7 @@ export function SiteNav() {
       </div>
       <nav className="flex gap-4 overflow-x-auto px-5 pb-3 text-sm text-mist md:hidden">
         {LINKS.map((item) => (
-          <Link key={item.to} to={item.to} className="shrink-0 hover:text-foam">
+          <Link key={item.to} to={item.to} className={`shrink-0 ${path === item.to ? "text-neon" : "hover:text-foam"}`}>
             {item.label}
           </Link>
         ))}
