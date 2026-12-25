@@ -10,7 +10,7 @@ export const Route = createFileRoute("/quote")({
 
 function QuotePage() {
   return (
-    <Report plate={{ src: "/moulin-pair.jpg", alt: "" }}>
+    <Report plate={{ src: "/still-cover.jpg", alt: "" }}>
       <Sheet
         exhibit="Exhibit 03"
         kicker="The quote"

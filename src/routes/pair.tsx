@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Report, Sheet } from "@/components/moulin/report";
 import { ANT, attemptsFor, scoreOf, shortAddr } from "@/lib/moulin";
 
@@ -14,10 +15,14 @@ function PairPage() {
   const [inRange, setInRange] = useState(true);
   const score = scoreOf({ dayLow: low, lp, lpInRange: inRange });
   const attempts = attemptsFor(score, 6);
-  const dead = scoreOf({ dayLow: low, lp, lpInRange: false });
+  const weight = [
+    { name: "Low", value: low },
+    { name: "Counted", value: inRange ? lp * 3 : 0 },
+    { name: "Ignored", value: inRange ? 0 : lp },
+  ];
 
   return (
-    <Report plate={{ src: "/moulin-pair.jpg", alt: "" }}>
+    <Report plate={{ src: "/still-pair.jpg", alt: "" }}>
       <Sheet
         exhibit="Exhibit 04"
         kicker="The pair inside the score"
@@ -32,7 +37,7 @@ function PairPage() {
               {low} low + {inRange ? `${lp} × 3` : "0, because the range was left"} = {score}. Attempts {attempts}.
             </p>
             <p className="mt-4 text-sm text-ask">
-              Same liquidity, out of range, scores {dead}. The tokens do not get partial credit.
+              Same book, forced out of range, scores {scoreOf({ dayLow: low, lp, lpInRange: false })}. No partial credit.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <Toggle on={inRange} onClick={() => setInRange((value) => !value)}>
@@ -46,7 +51,27 @@ function PairPage() {
               </Toggle>
             </div>
           </div>
-          <div className="paper-inset flex flex-col justify-between p-5">
+          <div className="paper-inset p-5">
+            <p className="text-xs tracking-widest text-paper-mute uppercase">What the score keeps</p>
+            <div className="mt-4 h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={weight}>
+                  <XAxis dataKey="name" tick={{ fill: "var(--color-paper-ink)", fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <YAxis hide />
+                  <Tooltip
+                    contentStyle={{
+                      background: "var(--color-paper)",
+                      border: "1px solid color-mix(in srgb, var(--color-paper-ink) 15%, transparent)",
+                      borderRadius: 12,
+                    }}
+                  />
+                  <Bar dataKey="value" fill="var(--color-melt)" radius={6} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+          <div className="paper-inset mt-4 flex flex-col justify-between p-5">
             <div>
               <p className="text-xs tracking-widest text-paper-mute uppercase">What never counts</p>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-paper-ink">
@@ -60,7 +85,6 @@ function PairPage() {
               The quote is a different page
             </Link>
           </div>
-        </div>
         <div className="mt-4 grid gap-px overflow-hidden rounded-2xl bg-paper-ink/10 sm:grid-cols-3">
           <Cell k="Spot on the sheet" v="× 1" />
           <Cell k="In-range liquidity" v="× 3" />

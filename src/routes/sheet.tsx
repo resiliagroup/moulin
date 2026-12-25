@@ -19,6 +19,14 @@ type Demo = {
   path: { step: string; low: number }[];
 };
 
+const STORY = [
+  { step: "Open", low: 800 },
+  { step: "Buy", low: 800 },
+  { step: "Buy", low: 800 },
+  { step: "Sell", low: 700 },
+  { step: "Buy back", low: 700 },
+];
+
 const OPEN: Demo = {
   balance: 800,
   dayLow: 800,
@@ -61,13 +69,35 @@ function SheetPage() {
   );
 
   return (
-    <Report plate={{ src: "/moulin-sheet.jpg", alt: "" }}>
+    <Report plate={{ src: "/still-stone.jpg", alt: "" }}>
       <Sheet
         exhibit="Exhibit 01"
         kicker="The sheet"
         title="The low is the day."
         lede="The score remembers the worst balance, not the last one. Buying back does not erase the print. Selling does, and it ends the streak."
       >
+        <div className="paper-inset mb-4 p-5">
+          <p className="text-xs tracking-widest text-paper-mute uppercase">A day, already written</p>
+          <p className="mt-1 text-sm text-paper-mute">
+            Two buys leave the low where it opened. The sell prints 700. Buying back does not lift it.
+          </p>
+          <div className="mt-4 h-48">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={STORY}>
+                <XAxis dataKey="step" tick={{ fill: "var(--color-paper-ink)", fontSize: 12 }} axisLine={false} tickLine={false} />
+                <YAxis hide />
+                <Tooltip
+                  contentStyle={{
+                    background: "var(--color-paper)",
+                    border: "1px solid color-mix(in srgb, var(--color-paper-ink) 15%, transparent)",
+                    borderRadius: 12,
+                  }}
+                />
+                <Bar dataKey="low" fill="var(--color-shaft)" radius={6} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
         <div className="grid gap-4 lg:grid-cols-5">
           <div className="paper-inset p-5 lg:col-span-2">
             <p className="text-xs tracking-widest text-paper-mute uppercase">A practice sheet</p>

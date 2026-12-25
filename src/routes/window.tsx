@@ -13,13 +13,19 @@ function WindowPage() {
   const band = windowFor(day);
   const [stone, setStone] = useState(4096);
   const [cast, setCast] = useState<number | null>(null);
-  const span = ((WINDOW / MOD) * 100).toFixed(4);
-  const start = ((band.lo / MOD) * 100).toFixed(4);
-  const mark = ((stone / MOD) * 100).toFixed(4);
+  const cells = Array.from({ length: 32 }, (_, index) => {
+    const lo = index * (MOD / 32);
+    const hi = lo + MOD / 32;
+    return {
+      index,
+      inBand: hi > band.lo && lo < band.hi,
+      hasStone: stone >= lo && stone < hi,
+    };
+  });
   const inside = cast !== null && cast >= band.lo && cast < band.hi;
 
   return (
-    <Report plate={{ src: "/moulin-window.jpg", alt: "" }}>
+    <Report plate={{ src: "/still-band.jpg", alt: "" }}>
       <Sheet
         exhibit="Exhibit 02"
         kicker={`UTC ${day}`}
@@ -35,20 +41,36 @@ function WindowPage() {
             </p>
             <p className="text-sm text-paper-mute">width {WINDOW.toLocaleString("en-US")}</p>
           </div>
-          <div className="relative mt-6 h-16 rounded-full bg-ink">
+          <div className="relative mt-6 h-24 rounded-3xl bg-ink">
             <div
-              className="absolute inset-y-2 rounded-full bg-melt"
-              style={{ left: `${start}%`, width: `${span}%` }}
+              className="absolute inset-y-3 rounded-2xl bg-melt"
+              style={{ left: `${(band.lo / MOD) * 100}%`, width: `${(WINDOW / MOD) * 100}%` }}
             />
             <div
-              className="absolute top-1/2 h-7 w-px -translate-y-1/2 bg-shaft"
-              style={{ left: `${mark}%` }}
+              className="absolute top-2 bottom-2 w-1 -translate-x-1/2 rounded-full bg-shaft"
+              style={{ left: `${(stone / MOD) * 100}%` }}
             />
           </div>
-          <div className="mt-2 flex justify-between text-xs text-paper-mute">
+          <div className="mt-2 grid grid-cols-5 text-xs text-paper-mute">
             <span>0</span>
-            <span>{MOD.toLocaleString("en-US")}</span>
+            <span className="text-center">2,048</span>
+            <span className="text-center">4,096</span>
+            <span className="text-right">6,144</span>
+            <span className="text-right">{MOD.toLocaleString("en-US")}</span>
           </div>
+          <div className="mt-5 grid grid-cols-8 gap-1" aria-hidden>
+            {cells.map((cell) => (
+              <div
+                key={cell.index}
+                className={`h-8 rounded-md ${
+                  cell.hasStone ? "bg-shaft" : cell.inBand ? "bg-melt" : "bg-ink/15"
+                }`}
+              />
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-paper-mute">
+            Thirty-two cells across the modulus. Teal is today’s band. Gold is the stone you are holding.
+          </p>
           <label className="mt-6 block text-sm text-paper-ink">
             Stone {stone.toLocaleString("en-US")}
             <input

@@ -87,6 +87,9 @@ export function TapeBoard({ depth }: { depth: "brief" | "full" }) {
               <dd className="mt-1 tabular-nums text-ask">{spy.sells.toLocaleString("en-US")}</dd>
             </div>
           </dl>
+          <div className="mt-5">
+            <Flow buys={spy.buys} sells={spy.sells} />
+          </div>
         </div>
         <div className="paper-inset p-5 lg:col-span-3">
           <p className="text-xs tracking-widest text-paper-mute uppercase">Change-window marks</p>
@@ -102,6 +105,51 @@ export function TapeBoard({ depth }: { depth: "brief" | "full" }) {
         {tape.asOf ? ` · ${tape.asOf.slice(0, 16).replace("T", " ")} UTC` : ""}. Not an oracle. Not a promise.
       </p>
     </div>
+  );
+}
+
+function Flow({ buys, sells }: { buys: number; sells: number }) {
+  const total = Math.max(1, buys + sells);
+  const buyWidth = `${(buys / total) * 100}%`;
+  return (
+    <div>
+      <div className="flex h-3 overflow-hidden rounded-full bg-ask">
+        <div className="h-full bg-bid" style={{ width: buyWidth }} />
+      </div>
+      <p className="mt-2 text-xs text-paper-mute">
+        Buy flow against sell flow. The bar is the day’s two-sided tape, not a promise.
+      </p>
+    </div>
+  );
+}
+
+export function TapeStrip() {
+  const [tape, setTape] = useState<Tape | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    void readTape({ data: {} })
+      .then((next) => {
+        if (live) setTape(next);
+      })
+      .catch(() => {
+        if (live) setTape(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (!tape?.spy) return null;
+  const spy = tape.spy;
+  const up = spy.change24 >= 0;
+  return (
+    <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+      <span className="text-mist">SPY tape</span>
+      <span className={`font-display text-3xl tabular-nums ${up ? "text-melt" : "text-ask"}`}>{usd(spy.price)}</span>
+      <span className={up ? "text-melt" : "text-ask"}>{signed(spy.change24)}</span>
+      <span className="text-mist">Vol {compact(spy.volume24)}</span>
+    </p>
   );
 }
 

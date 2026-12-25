@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Shaft } from "@/components/moulin/shaft";
 import { SiteNav } from "@/components/moulin/site-nav";
+import { TapeStrip } from "@/components/moulin/tape-board";
 import { readTokenBalance } from "@/lib/chain-balance";
 import { hydrateMill, useMill } from "@/lib/mill-store";
 import {
@@ -121,6 +122,7 @@ function MillLive() {
               UTC {mill.day}. Band sealed — the stone locks now, the window opens at the close.
               Grain cannot be withdrawn. A chain read does not move a balance.
             </p>
+            <TapeStrip />
           </div>
           <p className="text-sm text-mist">Up / Down move 64 · Enter drops</p>
         </div>

@@ -13,12 +13,12 @@ export function Report({
     <div className="ink-grid min-h-screen">
       <SiteNav />
       {plate ? (
-        <div className="relative h-32 sm:h-40">
+        <div className="relative h-56 sm:h-72">
           <img src={plate.src} alt={plate.alt} className="cover-plate" />
           <div className="ink-veil" />
         </div>
       ) : null}
-      <div className={plate ? "relative z-10 -mt-16" : ""}>{children}</div>
+      <div className={plate ? "relative z-10 -mt-24" : ""}>{children}</div>
       <footer className="mx-auto max-w-6xl px-5 py-12 text-sm leading-relaxed text-mist">
         <p>
           Not affiliated with Robinhood, Long, Invesco, SPDR, S&P Dow Jones Indices, or Anthropic.
@@ -65,10 +65,34 @@ export function Finding({ n, title, body }: { n: string; title: string; body: st
 }
 
 export const CHAPTERS = [
-  { to: "/sheet", n: "01", title: "Sheet", line: "The day’s low is the score. A sell cracks the streak." },
-  { to: "/window", n: "02", title: "Window", line: "One band, 1,024 wide, inside 8,192. Attempts grow with the log." },
-  { to: "/quote", n: "03", title: "Quote", line: "The unit is SPY. The dollar chart is two prices, not one." },
-  { to: "/pair", n: "04", title: "Pair", line: "In-range liquidity counts three times. Out of range counts zero." },
+  {
+    to: "/sheet",
+    n: "01",
+    title: "Sheet",
+    image: "/still-stone.jpg",
+    line: "The day’s low is the score. A sell cracks the streak.",
+  },
+  {
+    to: "/window",
+    n: "02",
+    title: "Window",
+    image: "/still-band.jpg",
+    line: "One band, 1,024 wide, inside 8,192. Attempts grow with the log.",
+  },
+  {
+    to: "/quote",
+    n: "03",
+    title: "Quote",
+    image: "/still-cover.jpg",
+    line: "The unit is SPY. The dollar chart is two prices, not one.",
+  },
+  {
+    to: "/pair",
+    n: "04",
+    title: "Pair",
+    image: "/still-pair.jpg",
+    line: "In-range liquidity counts three times. Out of range counts zero.",
+  },
 ] as const;
 
 export function ChapterIndex() {
@@ -76,14 +100,18 @@ export function ChapterIndex() {
     <ol className="grid gap-4 sm:grid-cols-2">
       {CHAPTERS.map((chapter) => (
         <li key={chapter.to}>
-          <Link
-            to={chapter.to}
-            className="paper-inset flex min-h-28 flex-col justify-between p-5"
-          >
-            <span className="font-display text-3xl text-shaft-ink">{chapter.n}</span>
-            <span>
-              <span className="block font-display text-2xl text-paper-ink">{chapter.title}</span>
-              <span className="mt-1 block text-sm text-paper-mute">{chapter.line}</span>
+          <Link to={chapter.to} className="paper-inset block overflow-hidden">
+            <img
+              src={chapter.image}
+              alt=""
+              className="h-40 w-full object-cover outline outline-1 -outline-offset-1 outline-paper-ink/10"
+            />
+            <span className="flex flex-col gap-3 p-5">
+              <span className="font-display text-3xl text-shaft-ink">{chapter.n}</span>
+              <span>
+                <span className="block font-display text-2xl text-paper-ink">{chapter.title}</span>
+                <span className="mt-1 block text-sm text-paper-mute">{chapter.line}</span>
+              </span>
             </span>
           </Link>
         </li>
